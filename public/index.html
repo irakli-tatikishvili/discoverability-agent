@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimilarWeb Onboarding Agent - Test Interface</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header to simulate SimilarWeb */
+    .sw-header {
+      background: #0d47a1;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sw-logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .sw-nav {
+      display: flex;
+      gap: 24px;
+      margin-left: 40px;
+    }
+
+    .sw-nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .sw-nav a.active {
+      color: white;
+      border-bottom-color: #4fc3f7;
+    }
+
+    /* Main content area */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-title {
+      color: white;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .context-panel {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      color: white;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .context-panel h3 {
+      font-size: 14px;
+      color: #4fc3f7;
+      margin-bottom: 12px;
+    }
+
+    .context-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 13px;
+    }
+
+    .context-item:last-child {
+      border-bottom: none;
+    }
+
+    .context-label {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .context-value {
+      color: white;
+      font-family: monospace;
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 380px;
+      height: 520px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .chat-widget.minimized {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-widget.minimized .chat-header {
+      border-radius: 50%;
+      padding: 18px;
+      justify-content: center;
+    }
+
+    .chat-widget.minimized .chat-header-content,
+    .chat-widget.minimized .chat-minimize {
+      display: none;
+    }
+
+    .chat-header-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .chat-title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .chat-status {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .chat-minimize {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+      padding: 4px 8px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #f5f7fa;
+    }
+
+    .chat-widget.minimized .chat-messages,
+    .chat-widget.minimized .chat-input-area {
+      display: none;
+    }
+
+    .message {
+      margin-bottom: 16px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message.assistant .message-bubble {
+      background: white;
+      color: #333;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .message.user .message-bubble {
+      background: #0d47a1;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.user {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .suggestion-btn {
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      color: #1565c0;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .suggestion-btn:hover {
+      background: #bbdefb;
+      border-color: #64b5f6;
+    }
+
+    .suggestion-btn.page-link {
+      background: #e8f5e9;
+      border-color: #81c784;
+      color: #2e7d32;
+    }
+
+    .suggestion-btn.page-link:hover {
+      background: #c8e6c9;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quick-action-btn {
+      background: #fff3e0;
+      border: 1px solid #ffb74d;
+      color: #e65100;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action-btn:hover {
+      background: #ffe0b2;
+    }
+
+    .chat-input-area {
+      padding: 12px 16px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .chat-input-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 24px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: #0d47a1;
+    }
+
+    .chat-send {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .chat-send:hover {
+      background: #1565c0;
+    }
+
+    .chat-send:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+    }
+
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: #90caf9;
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out;
+    }
+
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    /* Page selector */
+    .page-selector {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 24px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .page-selector h3 {
+      color: #4fc3f7;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .page-selector select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.2);
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .page-selector select option {
+      background: #1a1a2e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Simulated SimilarWeb Header -->
+  <header class="sw-header">
+    <div class="sw-logo">📊 SimilarWeb</div>
+    <nav class="sw-nav">
+      <a href="#" class="active">Website Analysis</a>
+      <a href="#">Keyword Research</a>
+      <a href="#">Company Research</a>
+      <a href="#">Industry Analysis</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">Onboarding Agent Test Interface</h1>
+    <p class="page-subtitle">Chat with the AI assistant to explore SimilarWeb features</p>
+
+    <!-- Page Selector -->
+    <div class="page-selector">
+      <h3>📍 Simulate Current Page</h3>
+      <select id="pageSelector" onchange="handlePageChange()">
+        <option value="/website/{domain}/referral/incoming-traffic">Incoming Traffic (Referrals)</option>
+        <option value="/website/{domain}/marketing-channels">Marketing Channels</option>
+        <option value="/keyword/keyword-generator">Keyword Generator</option>
+        <option value="/activation/home">Home / Activation</option>
+      </select>
+    </div>
+
+    <!-- Context Panel -->
+    <div class="context-panel">
+      <h3>🔍 Current Context</h3>
+      <div class="context-item">
+        <span class="context-label">Session ID</span>
+        <span class="context-value" id="sessionId">-</span>
+      </div>
+      <div class="context-item">
+        <span class="context-label">Current Path</span>
+        <span class="context-value" id="currentPath">/website/{domain}/referral/incoming-traffic</span>
+      </div>
+      <div class="context-item">
+        <span class="context-label">Analyzed Domain</span>
+        <span class="context-value" id="analyzedDomain">example.com</span>
+      </div>
+      <div class="context-item">
+        <span class="context-label">Claims</span>
+        <span class="context-value" id="userClaims">website_analysis, referrals</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header" onclick="toggleChat()">
+      <div class="chat-header-content">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-title">SimilarWeb Assistant</div>
+          <div class="chat-status">Online</div>
+        </div>
+      </div>
+      <button class="chat-minimize" onclick="event.stopPropagation(); toggleChat()">−</button>
+    </div>
+    
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages will be inserted here -->
+    </div>
+
+    <div class="chat-input-area">
+      <form class="chat-input-form" onsubmit="sendMessage(event)">
+        <input 
+          type="text" 
+          class="chat-input" 
+          id="chatInput" 
+          placeholder="Ask me anything about SimilarWeb..."
+          autocomplete="off"
+        >
+        <button type="submit" class="chat-send" id="sendBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3001/api';
+    let sessionId = null;
+    let currentContext = {
+      path: '/website/{domain}/referral/incoming-traffic',
+      domain: 'example.com',
+      claims: ['website_analysis', 'referrals', 'marketing_channels', 'keyword_research']
+    };
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', async () => {
+      await startSession();
+    });
+
+    async function startSession() {
+      try {
+        const response = await fetch(`${API_BASE}/session/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: 'test-user-' + Date.now(),
+            context: {
+              path: currentContext.path,
+              claims: currentContext.claims,
+              domain: currentContext.domain
+            }
+          })
+        });
+
+        const data = await response.json();
+        sessionId = data.sessionId;
+        document.getElementById('sessionId').textContent = sessionId.substring(0, 8) + '...';
+
+        // Display greeting
+        if (data.greeting) {
+          addMessage('assistant', data.greeting);
+        }
+      } catch (error) {
+        console.error('Failed to start session:', error);
+        addErrorMessage('Failed to connect to the agent. Make sure the server is running on localhost:3001');
+      }
+    }
+
+    async function sendMessage(event) {
+      event.preventDefault();
+      
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (!message || !sessionId) return;
+
+      // Clear input
+      input.value = '';
+
+      // Add user message
+      addMessage('user', { message });
+
+      // Show typing indicator
+      showTyping();
+
+      try {
+        const response = await fetch(`${API_BASE}/message`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId,
+            message,
+            context: {
+              path: currentContext.path,
+              claims: currentContext.claims,
+              domain: currentContext.domain
+            }
+          })
+        });
+
+        const data = await response.json();
+        hideTyping();
+        addMessage('assistant', data);
+      } catch (error) {
+        hideTyping();
+        console.error('Failed to send message:', error);
+        addErrorMessage('Failed to send message. Please try again.');
+      }
+    }
+
+    function addMessage(role, data) {
+      const messagesContainer = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${role}`;
+
+      if (role === 'user') {
+        messageDiv.innerHTML = `
+          <div class="message-bubble">${escapeHtml(data.message)}</div>
+        `;
+      } else {
+        let content = `<div class="message-bubble">${formatMessage(data.message)}</div>`;
+
+        // Add suggestions
+        if (data.suggestions && data.suggestions.length > 0) {
+          content += '<div class="suggestions">';
+          data.suggestions.forEach(suggestion => {
+            const isPage = suggestion.type === 'page';
+            content += `
+              <button class="suggestion-btn ${isPage ? 'page-link' : ''}" 
+                      onclick="handleSuggestion('${escapeHtml(suggestion.title)}', '${suggestion.pageId || ''}')">
+                ${isPage ? '📄 ' : '⚡ '}${escapeHtml(suggestion.title)}
+              </button>
+            `;
+          });
+          content += '</div>';
+        }
+
+        // Add quick actions
+        if (data.quickActions && data.quickActions.length > 0) {
+          content += '<div class="quick-actions">';
+          data.quickActions.forEach(action => {
+            content += `
+              <button class="quick-action-btn" onclick="handleQuickAction('${escapeHtml(action.label)}', '${action.target || ''}')">
+                ${escapeHtml(action.label)}
+              </button>
+            `;
+          });
+          content += '</div>';
+        }
+
+        // Add follow-up questions
+        if (data.followUpQuestions && data.followUpQuestions.length > 0) {
+          content += '<div class="suggestions" style="margin-top: 8px;">';
+          data.followUpQuestions.forEach(question => {
+            content += `
+              <button class="suggestion-btn" onclick="askQuestion('${escapeHtml(question)}')">
+                ${escapeHtml(question)}
+              </button>
+            `;
+          });
+          content += '</div>';
+        }
+
+        messageDiv.innerHTML = content;
+      }
+
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function addErrorMessage(text) {
+      const messagesContainer = document.getElementById('chatMessages');
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'error-message';
+      errorDiv.textContent = text;
+      messagesContainer.appendChild(errorDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTyping() {
+      const messagesContainer = document.getElementById('chatMessages');
+      const typingDiv = document.createElement('div');
+      typingDiv.id = 'typingIndicator';
+      typingDiv.className = 'message assistant';
+      typingDiv.innerHTML = `
+        <div class="message-bubble">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      `;
+      messagesContainer.appendChild(typingDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTyping() {
+      const typing = document.getElementById('typingIndicator');
+      if (typing) typing.remove();
+    }
+
+    function handleSuggestion(title, pageId) {
+      if (pageId) {
+        document.getElementById('chatInput').value = `Tell me more about ${title}`;
+        document.querySelector('.chat-input-form').dispatchEvent(new Event('submit'));
+      }
+    }
+
+    function handleQuickAction(label, target) {
+      if (target) {
+        // Simulate navigation
+        const pageSelector = document.getElementById('pageSelector');
+        for (let option of pageSelector.options) {
+          if (option.value.includes(target)) {
+            pageSelector.value = option.value;
+            handlePageChange();
+            break;
+          }
+        }
+      }
+    }
+
+    function askQuestion(question) {
+      document.getElementById('chatInput').value = question;
+      document.querySelector('.chat-input-form').dispatchEvent(new Event('submit'));
+    }
+
+    async function handlePageChange() {
+      const selector = document.getElementById('pageSelector');
+      currentContext.path = selector.value;
+      document.getElementById('currentPath').textContent = selector.value;
+
+      // Update claims based on page
+      if (selector.value.includes('keyword')) {
+        currentContext.claims = ['keyword_research'];
+        document.getElementById('userClaims').textContent = 'keyword_research';
+      } else if (selector.value.includes('marketing-channels')) {
+        currentContext.claims = ['website_analysis', 'marketing_channels'];
+        document.getElementById('userClaims').textContent = 'website_analysis, marketing_channels';
+      } else {
+        currentContext.claims = ['website_analysis', 'referrals'];
+        document.getElementById('userClaims').textContent = 'website_analysis, referrals';
+      }
+
+      // Notify agent of page change
+      if (sessionId) {
+        try {
+          const response = await fetch(`${API_BASE}/session/page-change`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sessionId,
+              context: {
+                path: currentContext.path,
+                claims: currentContext.claims
+              },
+              source: 'navigation'
+            })
+          });
+
+          const data = await response.json();
+          if (data.hasMessage && data.response) {
+            addMessage('assistant', data.response);
+          }
+        } catch (error) {
+          console.error('Failed to notify page change:', error);
+        }
+      }
+    }
+
+    function toggleChat() {
+      const widget = document.getElementById('chatWidget');
+      widget.classList.toggle('minimized');
+    }
+
+    function formatMessage(text) {
+      // Convert **bold** to <strong>
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

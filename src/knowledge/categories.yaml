@@ -1,0 +1,86 @@
+# SimilarWeb Platform Categories
+# Hierarchical organization of features
+
+categories:
+  # Top-level categories
+  - id: website-analysis
+    name: "Website Analysis"
+    description: "Analyze any website's traffic, audience, and performance"
+    icon: "globe"
+    order: 1
+
+  - id: keyword-research
+    name: "Keyword Research"
+    description: "Research and discover keywords for SEO and PPC"
+    icon: "search"
+    order: 2
+
+  - id: competitive-analysis
+    name: "Competitive Analysis"
+    description: "Benchmark and compare against competitors"
+    icon: "users"
+    order: 3
+
+  - id: industry-analysis
+    name: "Industry Analysis"
+    description: "Analyze industry trends and benchmarks"
+    icon: "chart"
+    order: 4
+
+  # Sub-categories under Website Analysis
+  - id: traffic-analysis
+    name: "Traffic Analysis"
+    description: "Understand website traffic volume and trends"
+    parentId: website-analysis
+    icon: "trending-up"
+    order: 1
+
+  - id: referral-analysis
+    name: "Referral Analysis"
+    description: "Analyze incoming and outgoing referral traffic"
+    parentId: website-analysis
+    icon: "link"
+    order: 2
+
+  - id: search-traffic
+    name: "Search Traffic"
+    description: "Analyze organic and paid search performance"
+    parentId: website-analysis
+    icon: "search"
+    order: 3
+
+  - id: audience-analysis
+    name: "Audience Analysis"
+    description: "Understand website audience demographics and interests"
+    parentId: website-analysis
+    icon: "users"
+    order: 4
+
+  - id: content-analysis
+    name: "Content Analysis"
+    description: "Analyze popular pages and content performance"
+    parentId: website-analysis
+    icon: "file-text"
+    order: 5
+
+  # Sub-categories under Keyword Research
+  - id: keyword-discovery
+    name: "Keyword Discovery"
+    description: "Find new keyword opportunities"
+    parentId: keyword-research
+    icon: "lightbulb"
+    order: 1
+
+  - id: keyword-analysis
+    name: "Keyword Analysis"
+    description: "Analyze specific keyword performance"
+    parentId: keyword-research
+    icon: "bar-chart"
+    order: 2
+
+  - id: keyword-competition
+    name: "Keyword Competition"
+    description: "Analyze keyword competitive landscape"
+    parentId: keyword-research
+    icon: "target"
+    order: 3

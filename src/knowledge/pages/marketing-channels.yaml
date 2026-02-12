@@ -1,0 +1,205 @@
+# Marketing Channels Page Definition
+# Category: Traffic Analysis
+
+id: marketing-channels
+name: Marketing Channels
+path: /website/{domain}/marketing-channels
+category: traffic-analysis
+featureLocation: "Website Analysis > Marketing Channels"
+pageType: dashboard
+
+description: >
+  Understand where a website's traffic is coming from across all marketing 
+  channels. Discover which channels successfully drive users to your site 
+  and competitors. Includes modern channels like GenAI, Paid Social, and Organic Social.
+
+valueProposition:
+  - "Evaluate digital performance by analyzing traffic volume and engagement across channels"
+  - "Find opportunities to grow traffic share across competitive set"
+  - "Discover where competitors are reliant on for traffic"
+  - "Plan and prioritize marketing resources by analyzing leading channels"
+  - "Get overview of brand awareness via direct and organic traffic"
+  - "Reveal quantity AND quality of traffic per source"
+  - "See modern traffic sources: GenAI, Paid Social, Organic Social"
+  - "Gauge competitor digital marketing spend from paid channels"
+
+useCases:
+  - "Where is my traffic coming from?"
+  - "Which marketing channels are working best?"
+  - "How do my channels compare to competitors?"
+  - "Where should I invest my marketing budget?"
+  - "Are competitors outperforming me in specific channels?"
+  - "What's my organic vs paid traffic mix?"
+  - "How has my channel mix changed over time?"
+  - "Is my SEO strategy working compared to competitors?"
+  - "How much are competitors spending on paid search?"
+  - "What's driving my competitors' growth?"
+
+sections:
+  - id: channels-overview
+    name: "Channels Overview"
+    description: "Identify leading channels generating traffic, compare volumes across sites"
+    chartType: stacked-bar
+    insight: "Click channel links for deeper dive into each channel"
+    
+  - id: growth-drivers
+    name: "Growth Drivers"
+    description: "Year-over-year change in visits per channel in absolute numbers"
+    chartType: heatmap
+    insight: "Shows concrete impact - real-world visit changes. Great for measuring actual traffic growth."
+    
+  - id: marketing-focus
+    name: "Marketing Focus Changes"
+    description: "Year-over-year change per channel in percentages"
+    chartType: heatmap
+    insight: "Shows efficiency and momentum - guides performance assessment. A 64% drop might indicate strategy change."
+    
+  - id: channel-traffic
+    name: "Channel Traffic Insights"
+    description: "Quality of visitor traffic per channel with engagement metrics"
+    chartType: line-graph
+    requiresDesktop: true
+    insight: "Filter by channel and engagement metric for granular analysis"
+    
+  - id: channel-trends
+    name: "Marketing Channel Trends"
+    description: "Quick insights on significant fluctuations and traffic trends"
+    chartType: insights-cards
+    thresholds:
+      minVisits: 50000
+      changeThreshold: "10% MoM"
+      trendQualification: "5% for 3 consecutive months"
+    insight: "Highlights significant movements without manual digging"
+    
+  - id: traffic-sources
+    name: "Traffic Sources"
+    description: "Distinct sources driving traffic with detailed breakdown"
+    chartType: table
+
+metrics:
+  - name: "Traffic Share"
+    description: "Percentage of traffic per channel compared to total website traffic"
+    format: percentage
+  - name: "Avg. Visit Duration"
+    description: "Average duration of visits - longer may indicate higher engagement"
+    format: duration
+  - name: "Pages/Visit"
+    description: "Average pages per visit - higher means more engaged audience"
+    format: number
+  - name: "Bounce Rate"
+    description: "Percentage of visitors leaving after one page"
+    format: percentage
+  - name: "Growth/Change"
+    description: "Year-over-year or period-over-period change"
+    format: percentage
+  - name: "Group Traffic Share"
+    description: "Percentage of traffic sent to category"
+    format: percentage
+  - name: "Group Share Split"
+    description: "Percentage breakdown of traffic sent to analyzed websites"
+    format: percentage
+
+filters:
+  - name: "Time Period"
+    type: timeframe
+  - name: "Country"
+    type: country
+  - name: "Traffic/Device Source"
+    type: webSource
+    options:
+      - all
+      - desktop
+      - mobile_web
+    default: "all"
+    note: "Engagement metrics require Desktop selection"
+  - name: "Period Comparison"
+    type: comparison
+    options:
+      - id: MoM
+        label: "Month over Month"
+      - id: QoQ
+        label: "Quarter over Quarter"
+      - id: YoY
+        label: "Year over Year"
+      - id: custom
+        label: "Custom Period"
+
+actions:
+  - "Compare up to 5 websites total"
+  - "Click channel links in overview for deeper dive"
+  - "Toggle between absolute numbers (Growth Drivers) and percentages (Marketing Focus)"
+  - "Filter Channel Traffic by specific channel and engagement metric"
+  - "Enable period-over-period comparison"
+  - "Hover on traffic source to see desktop/mobile ratio"
+  - "Access new Marketing Channels dataset via banner CTA"
+  - "Export data for reporting"
+
+tips:
+  - "Look at both absolute numbers AND percentages to understand volume and proportion"
+  - "Use Growth Drivers for real-world impact, Marketing Focus for efficiency"
+  - "Channel trends highlight significant movements without manual digging"
+  - "Hover over traffic sources to see desktop vs mobile breakdown"
+  - "A large percentage drop might indicate budget cuts or strategy changes"
+
+glossary:
+  - term: "Direct"
+    definition: "Traffic from users typing URL directly, bookmarks, or links outside browser (messaging apps)"
+  - term: "Email"
+    definition: "Traffic from web-based email clients like gmail.com or outlook.com. Client apps count as Direct."
+  - term: "Referrals"
+    definition: "Traffic from other sites - affiliates, links, content partners, media buying, news coverage"
+  - term: "Organic Social"
+    definition: "Non-paid traffic from social media sites like Facebook or Reddit (not mobile apps)"
+  - term: "Paid Social"
+    definition: "Paid traffic from social media sites - split from Organic for better accuracy"
+  - term: "Organic Search"
+    definition: "Traffic from non-sponsored search results (SEO)"
+  - term: "Paid Search"
+    definition: "Traffic from sponsored links, PLAs, local service ads"
+  - term: "Display Ads"
+    definition: "Traffic from display banners hosted on other domains"
+  - term: "GenAI"
+    definition: "NEW - Traffic and clicks from AI domains like ChatGPT, Gemini"
+
+faqs:
+  - question: "Why does Similarweb show higher direct traffic than my analytics?"
+    answer: "Direct serves as bucket for unidentified referrals. Attribution is based on browser detection."
+  - question: "Can I analyze Yahoo and Yahoo Japan separately?"
+    answer: "Yes, since April 2023 they're separate sources: 'Yahoo Search' and 'Yahoo Japan Search'"
+  - question: "Why might there be minor traffic discrepancies?"
+    answer: "Data includes breakdown truncated to 10,000 results. Over long periods, discrepancy may be <0.05%."
+
+relatedPages:
+  - id: organic-search-keywords
+    reason: "Dive deeper into organic search performance"
+  - id: paid-search-keywords
+    reason: "Analyze paid search keyword strategy"
+  - id: incoming-traffic
+    reason: "Deep dive into referral sources"
+  - id: display-advertising
+    reason: "Analyze display ad campaigns"
+  - id: social-traffic
+    reason: "Break down social channel performance"
+  - id: competitors-overview
+    reason: "Compare channel strategy with competitors"
+
+requiredClaims:
+  - marketing-channels
+
+keywords:
+  - marketing channels
+  - traffic sources
+  - channel mix
+  - organic search
+  - paid search
+  - direct traffic
+  - referral traffic
+  - social traffic
+  - display ads
+  - genai traffic
+  - seo
+  - sem
+  - channel performance
+  - traffic acquisition
+  - digital marketing
+  - growth drivers
