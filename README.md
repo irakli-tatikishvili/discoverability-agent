@@ -51,25 +51,66 @@ An intelligent onboarding agent that helps users navigate the SimilarWeb platfor
 ### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/irakli-tatikishvili/irakli.git
+cd irakli
+
+# Install dependencies
 npm install
+
+# Set up environment (optional - for LLM support)
+cp .env.example .env
+# Edit .env and add your OPENAI_API_KEY if you want LLM-powered responses
 ```
 
 ### Running the Server
 
 ```bash
-# Development mode
+# Development mode (auto-reload)
 npm run dev
 
-# Production mode
-npm run build
-npm start
+# Or on Windows, double-click:
+Start Agent.bat
 ```
 
+Then open http://localhost:3001 in your browser.
+
 ### Environment Variables
+
+Create a `.env` file (copy from `.env.example`):
 
 ```env
 PORT=3001                    # Server port (default: 3001)
 OPENAI_API_KEY=sk-...        # Optional: Enable LLM for complex queries
+```
+
+**Without OPENAI_API_KEY**: Agent works in rule-based mode (faster, free)
+**With OPENAI_API_KEY**: Agent uses GPT-4o-mini for semantic understanding
+
+## Features
+
+### Quiz-Based Onboarding
+Users complete a quick quiz about their goals:
+- Analyze competitors and market trends
+- Improve SEO and PPC
+- Track Gen AI visibility
+- And more...
+
+The agent then personalizes:
+- Landing page (based on quiz selection)
+- Goals with step-by-step guidance
+- Page suggestions
+
+### Goals System
+Goals are stored in `src/quiz/goals.ts` and provide:
+- Step-by-step instructions for each use case
+- Page-specific guidance
+- Priority ordering
+
+### API Endpoints for Goals
+```http
+GET /api/goals/:sessionId           # Get all goals for user
+GET /api/goals/:sessionId/page/:id  # Get goals for specific page
 ```
 
 ## API Endpoints
