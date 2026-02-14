@@ -1,168 +1,163 @@
 # Incoming Traffic Page Definition
-# Category: Referral Analysis
-
 id: incoming-traffic
 name: Incoming Traffic
 path: /website/{domain}/referral/incoming-traffic
 category: referral-analysis
-featureLocation: "Website Analysis > Referral > Incoming Traffic"
+featureLocation: Website Research > Website Analysis > Referral > Incoming Traffic
 pageType: analysis
 
-description: >
-  Uncover incoming referral traffic data and insights. Find the complete 
-  list of websites referring traffic to you and your competitors.
-  Discover traffic source, volume, quality, and trends.
+description: |
+  Uncover incoming referral traffic data and insights. Find the complete list of websites 
+  referring traffic to you and your competitors. Discover traffic source, volume, quality, 
+  and trends. Find your wins and missed opportunities.
 
 valueProposition:
-  - "Analyze traffic volume sent from referrals to your competitors"
-  - "See referral traffic share by industry distribution"
-  - "Get breakdown of traffic sources by industry categories"
-  - "Find opportunities to optimize marketing strategies and partnerships"
-  - "Discover sites sending traffic to competitors but not you (partnership opportunities)"
-  - "Identify referral wins and losses against competition"
+  - Analyze traffic volume sent from referrals to competitors
+  - See referral traffic share by industry distribution
+  - Get breakdown of traffic sources by industry categories
+  - Find opportunities to optimize marketing strategies and partnerships
+  - Discover potential new partnership opportunities
 
 useCases:
-  - "Where is my referral traffic coming from?"
-  - "Who are my top referral partners?"
-  - "Which sites refer traffic to competitors but not me?"
-  - "What industries are sending me the most traffic?"
-  - "How has my referral traffic changed over time?"
-  - "Am I winning or losing against competitors for referral traffic?"
-  - "Which referral partners have the best engagement?"
-  - "What new partnership opportunities exist?"
+  - Discover partnership opportunities
+  - Analyze competitor referral strategies
+  - Identify referral traffic sources
+  - Find missed opportunities in referral traffic
+  - Optimize affiliate and partnership programs
 
 sections:
   - id: referring-visits
-    name: "Referring Visits"
-    description: "Total referral visits in absolute numbers and percentage"
-    chartType: bar-chart
-    insight: "Shows referral traffic distribution among analyzed sites"
-    
-  - id: referral-trends
-    name: "Referral Visits Trend"
-    description: "Visits over time to spot trends and strategy changes"
-    chartType: line-graph
-    insight: "Look for fluctuations that indicate strategy changes"
-    
+    title: Referring Visits
+    description: Total referral visits to analyzed sites
+    metrics:
+      - Total Referral Visits (absolute and percentage)
+      - Referral Visits over time
+      - Traffic distribution trends
+
   - id: referring-websites
-    name: "Referring Websites"
-    description: "List of referring domains with metrics"
-    chartType: table
-    insight: "Click arrow to expand and see traffic share over time"
+    title: Referring Websites
+    description: Websites and industries referring traffic
+    metrics:
+      - Domain
+      - Category
+      - Global Rank
+      - Traffic Share
+      - Total Traffic Share
+      - Month-over-Month Change
+      - Competitive Traffic Share
+      - Engagement Leader
+      - Engagement Score
+      - AdSense indicator
+
+  - id: competitive-filters
+    title: Competitive Traffic Filters
+    description: Filter referrals by competitive status
+    options:
+      - Referral Opportunities: Partners sending traffic to competitors but not you
+      - Referral Wins: Where you're winning the traffic
+      - Competitive Referrals: Partners you're competing for
+      - Referral Losses: Partners you're losing to competition
+
+  - id: traffic-share-over-time
+    title: Incoming Referral Traffic Share
+    description: Monthly breakdown of referral traffic share per domain
+    chartType: line
 
 metrics:
-  - name: "Total Referral Visits"
-    description: "Sum of all referral visits from affiliate websites"
-    format: number
-  - name: "Traffic Share"
-    description: "Percentage of traffic sent to website in analyzed period"
-    format: percentage
-  - name: "Total Traffic Share"
-    description: "In compare mode, traffic share from specific referrer to all analyzed domains"
-    format: percentage
-  - name: "Change"
-    description: "Month-over-month change in traffic volume"
-    format: percentage
-  - name: "Competitive Traffic Share"
-    description: "Distribution of traffic between analyzed websites"
-    format: percentage
-  - name: "Engagement Score"
-    description: "Average engagement level of audience from specific referral"
-    format: score
-  - name: "Engagement Leader"
-    description: "Website with highest average engagement score over 12 months"
-  - name: "Global Rank"
-    description: "Ranking based on highest sum of monthly unique visitors globally"
-    format: number
+  - id: traffic-share
+    name: Traffic Share
+    description: Average percentage of traffic sent to website in analyzed period (single mode)
+    dataType: percentage
+
+  - id: total-traffic-share
+    name: Total Traffic Share
+    description: Total traffic share sent to domain out of all websites (compare mode)
+    dataType: percentage
+
+  - id: engagement-score
+    name: Engagement Score
+    description: Average level of engagement from specific referral traffic
+    dataType: score
+
+  - id: engagement-leader
+    name: Engagement Leader
+    description: Website with highest average engagement score over previous 12 months from specific referral
+    dataType: domain
 
 filters:
-  - name: "Time Period"
-    type: timeframe
-  - name: "Country"
-    type: country
-  - name: "Traffic Type"
-    type: webSource
+  - id: timeframe
+    label: Time Period
+    type: dateRange
+
+  - id: country
+    label: Country
+    type: select
+
+  - id: webSource
+    label: Traffic Type
+    type: select
     options:
-      - desktop
-      - mobile_web
-      - total
-  - name: "Compare to Previous Period"
-    type: comparison
-    description: "Enable side-by-side data comparison"
-  - name: "Referring Categories"
-    type: industry
-    description: "Filter by industry to discover top sources within categories"
-  - name: "Competitive Traffic"
-    type: competitive
+      - label: Desktop
+        value: desktop
+      - label: Mobile Web
+        value: mobile
+      - label: All Traffic
+        value: total
+
+  - id: referringCategories
+    label: Referring Categories
+    type: multiSelect
+    description: Filter by industry categories
+
+  - id: competitiveTraffic
+    label: Competitive Traffic
+    type: select
     options:
-      - id: opportunities
-        label: "Referral Opportunities"
-        description: "Partners competitors get traffic from but you don't"
-      - id: wins
-        label: "Referral Wins"
-        description: "Where you're winning the traffic"
-      - id: competitive
-        label: "Competitive Referrals"
-        description: "Partners you're vying for with competitors"
-      - id: losses
-        label: "Referral Losses"
-        description: "Partners you're losing to competition"
-  - name: "Engagement Score"
+      - Referral Opportunities
+      - Referral Wins
+      - Competitive Referrals
+      - Referral Losses
+
+  - id: engagementScore
+    label: Traffic Engagement Score
     type: range
-    description: "Filter by engagement level"
 
 actions:
-  - "Compare up to 4 additional websites"
-  - "Filter by time period, country, traffic type"
-  - "Enable side-by-side comparison to previous period"
-  - "Expand rows to see traffic share over time"
-  - "Sort by Change to discover trending partners"
-  - "Filter by Referring Categories"
-  - "Use Competitive Traffic filters to find opportunities"
-  - "Export data for reporting"
+  - Compare up to 4 competitors
+  - Filter by category
+  - Filter by competitive status
+  - View traffic share over time
+  - Export data
 
 tips:
-  - "Sites sending traffic to competitors but not you are partnership opportunities"
-  - "Sort by Change to discover fast-growing referral sources"
-  - "Use Engagement Score to find quality traffic sources"
-  - "Check Referral Opportunities to find untapped partners"
-
-glossary:
-  - term: "Referral Traffic"
-    definition: "Website traffic from affiliates, links, content partners, direct media buying, or news coverage"
-  - term: "Engagement Score"
-    definition: "Rates the average engagement level of audience segment sent by a specific referral"
-  - term: "AdSense"
-    definition: "Indicates if domain uses Google AdSense for targeted advertisements"
-  - term: "Engagement Leader"
-    definition: "Website with highest average engagement score over previous 12 months for traffic from a specific referrer"
+  - Any site sending traffic to competitors but not you is a potential partnership opportunity
+  - Use Referral Opportunities filter to find partners to pursue
+  - Click the arrow next to websites to see monthly breakdown
+  - Sorting by Change is great for discovering trending partners
 
 faqs:
-  - question: "How can google.com be a referral? Shouldn't it be Search?"
-    answer: "Google.com can sometimes be a referring website. This happens when traffic doesn't come from search results but from other Google properties."
+  - question: How can google.com be a referral on the Incoming Traffic page?
+    answer: Google.com can sometimes be a referring website. This happens when traffic comes from Google properties other than search, and also occurs in Google Analytics.
 
 relatedPages:
   - id: outgoing-traffic
-    reason: "See where traffic goes after visiting your site"
+    relationship: opposite
+    description: Analyze outgoing referral traffic
   - id: marketing-channels
-    reason: "See all traffic channels, not just referral"
-  - id: competitors-overview
-    reason: "Deep dive into specific competitor analysis"
-  - id: display-advertising
-    reason: "Analyze display ad traffic specifically"
+    relationship: overview
+    description: All traffic channels overview
+  - id: website-performance
+    relationship: overview
+    description: Overall website performance
 
 requiredClaims:
-  - referral-traffic
+  - website_analysis
 
 keywords:
-  - referral
   - incoming traffic
+  - referral traffic
   - referring websites
-  - referral partners
-  - affiliates
   - partnership opportunities
-  - referral wins
-  - referral losses
+  - affiliate traffic
+  - referral analysis
   - traffic sources
-  - backlinks
-  - inbound traffic

@@ -80,6 +80,9 @@ export interface QuickAction {
   
   /** Icon */
   icon?: string;
+  
+  /** Category: learn (explanations, tips) or navigate (go to pages) */
+  category?: 'learn' | 'navigate';
 }
 
 export interface ResponseMetadata {
@@ -94,6 +97,9 @@ export interface ResponseMetadata {
   
   /** Matched rule ID (if rule-based) */
   ruleId?: string;
+  
+  /** Current page ID (for page-specific responses) */
+  pageId?: string;
 }
 
 // =============================================================================
@@ -126,6 +132,6 @@ export interface PageChangeEvent {
   /** New context */
   context: FrontendContext;
   
-  /** How user navigated (click, suggestion, direct) */
-  source: 'navigation' | 'suggestion' | 'direct' | 'back';
+  /** How user navigated (click, suggestion, direct, chat_open) */
+  source: 'navigation' | 'suggestion' | 'direct' | 'back' | 'chat_open';
 }

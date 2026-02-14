@@ -61,8 +61,8 @@ export interface PageVisit {
   /** Duration in seconds */
   duration?: number;
   
-  /** How user arrived (click suggestion, navigation, direct) */
-  source: 'suggestion' | 'navigation' | 'direct' | 'back';
+  /** How user arrived (click suggestion, navigation, direct, chat_open) */
+  source: 'suggestion' | 'navigation' | 'direct' | 'back' | 'chat_open';
   
   /** Filters applied on this page */
   filtersUsed?: Record<string, unknown>;

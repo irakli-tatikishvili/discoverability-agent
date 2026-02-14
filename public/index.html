@@ -116,8 +116,8 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      width: 380px;
-      height: 520px;
+      width: 520px;
+      height: 780px;
       background: white;
       border-radius: 16px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.3);
@@ -272,26 +272,63 @@
       background: #c8e6c9;
     }
 
+    .suggestion-desc {
+      display: block;
+      font-size: 10px;
+      color: #666;
+      margin-top: 4px;
+      font-weight: normal;
+    }
+
     .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quick-actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+    }
+
+    .quick-actions-label {
+      font-size: 11px;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .quick-action-btn {
-      background: #fff3e0;
-      border: 1px solid #ffb74d;
-      color: #e65100;
-      padding: 6px 12px;
-      border-radius: 16px;
+      padding: 8px 14px;
+      border-radius: 18px;
       font-size: 12px;
       cursor: pointer;
       transition: all 0.2s;
+      border: none;
+      font-weight: 500;
     }
 
-    .quick-action-btn:hover {
-      background: #ffe0b2;
+    .quick-action-btn.learn {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      color: #1565c0;
+    }
+
+    .quick-action-btn.learn:hover {
+      background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+      transform: translateY(-1px);
+    }
+
+    .quick-action-btn.navigate {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      color: #2e7d32;
+    }
+
+    .quick-action-btn.navigate:hover {
+      background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+      transform: translateY(-1px);
     }
 
     .chat-input-area {
@@ -404,9 +441,306 @@
       background: #1a1a2e;
       color: white;
     }
+
+    /* Quiz Modal */
+    .quiz-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .quiz-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .quiz-modal {
+      background: white;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .quiz-overlay.active .quiz-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .quiz-progress {
+      height: 4px;
+      background: #e0e0e0;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0d47a1 0%, #1976d2 100%);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-back {
+      background: none;
+      border: none;
+      color: #1976d2;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quiz-back:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .quiz-step-indicator {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .quiz-content {
+      padding: 32px 40px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .quiz-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .quiz-subtitle {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-option:hover {
+      border-color: #1976d2;
+      background: #f8faff;
+    }
+
+    .quiz-option.selected {
+      border-color: #1976d2;
+      background: #e3f2fd;
+    }
+
+    .quiz-option-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .quiz-option-content {
+      flex: 1;
+    }
+
+    .quiz-option-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1a2e;
+    }
+
+    .quiz-option-desc {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .quiz-option-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .quiz-option.selected .quiz-option-checkbox {
+      background: #1976d2;
+      border-color: #1976d2;
+    }
+
+    .quiz-option.selected .quiz-option-checkbox::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+    }
+
+    /* Multi-select checkbox style */
+    .quiz-options.multi .quiz-option-checkbox {
+      border-radius: 4px;
+    }
+
+    .quiz-footer {
+      padding: 16px 24px 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-next-btn {
+      background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .quiz-next-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+    }
+
+    .quiz-next-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .quiz-skip {
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 16px;
+    }
+
+    .quiz-skip:hover {
+      color: #1976d2;
+    }
+
+    /* Welcome screen after quiz */
+    .quiz-complete {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .quiz-complete-icon {
+      font-size: 64px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-complete-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+    }
+
+    .quiz-complete-message {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .quiz-recommendations {
+      background: #f8faff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .quiz-recommendations h4 {
+      font-size: 14px;
+      color: #1976d2;
+      margin-bottom: 12px;
+    }
+
+    .quiz-recommendation-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #333;
+    }
   </style>
 </head>
 <body>
+  <!-- Quiz Modal -->
+  <div id="quizOverlay" class="quiz-overlay">
+    <div class="quiz-modal">
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="quizProgressBar" style="width: 50%"></div>
+      </div>
+      
+      <div class="quiz-header">
+        <button class="quiz-back" id="quizBackBtn" onclick="quizGoBack()">
+          ← Back
+        </button>
+        <span class="quiz-step-indicator" id="quizStepIndicator">1/2</span>
+      </div>
+      
+      <div class="quiz-content" id="quizContent">
+        <!-- Content dynamically populated -->
+      </div>
+      
+      <div class="quiz-footer">
+        <button class="quiz-skip" onclick="skipQuiz()">Skip for now</button>
+        <button class="quiz-next-btn" id="quizNextBtn" onclick="quizNext()" disabled>
+          Next <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Simulated SimilarWeb Header -->
   <header class="sw-header">
     <div class="sw-logo">📊 SimilarWeb</div>
@@ -423,15 +757,65 @@
     <h1 class="page-title">Onboarding Agent Test Interface</h1>
     <p class="page-subtitle">Chat with the AI assistant to explore SimilarWeb features</p>
 
+    <!-- Simulated URL Display -->
+    <div class="context-panel" style="margin-bottom: 16px;">
+      <h3>🌐 Simulated URL</h3>
+      <div class="context-item" style="border-bottom: none;">
+        <span class="context-value" id="simulatedUrl" style="font-size: 14px; color: #4fc3f7;">https://pro.similarweb.com/#/activation/home</span>
+      </div>
+    </div>
+
     <!-- Page Selector -->
     <div class="page-selector">
-      <h3>📍 Simulate Current Page</h3>
+      <h3>📍 Simulate Navigation</h3>
       <select id="pageSelector" onchange="handlePageChange()">
-        <option value="/website/{domain}/referral/incoming-traffic">Incoming Traffic (Referrals)</option>
-        <option value="/website/{domain}/marketing-channels">Marketing Channels</option>
-        <option value="/keyword/keyword-generator">Keyword Generator</option>
-        <option value="/activation/home">Home / Activation</option>
+        <optgroup label="Home">
+          <option value="/activation/home" selected>Home / Activation</option>
+        </optgroup>
+        <optgroup label="Website Analysis">
+          <option value="/website/{domain}/overview/website-performance">Website Performance</option>
+          <option value="/website/{domain}/marketing-channels">Marketing Channels</option>
+          <option value="/website/{domain}/referral/incoming-traffic">Incoming Traffic</option>
+          <option value="/website/{domain}/referral/outgoing-traffic">Outgoing Traffic</option>
+          <option value="/website/{domain}/website-content">Website Content</option>
+          <option value="/website/{domain}/technologies">Website Technologies</option>
+          <option value="/website/{domain}/social/overview">Social Overview</option>
+        </optgroup>
+        <optgroup label="Search & Keywords">
+          <option value="/website/{domain}/search/overview">Search Overview</option>
+          <option value="/keyword-research/keyword-generator">Keyword Generator</option>
+          <option value="/backlinks/overview">Backlinks Overview</option>
+          <option value="/rank-tracker/home">Rank Tracker</option>
+        </optgroup>
+        <optgroup label="Audience">
+          <option value="/website/{domain}/audience/demographics">Demographics</option>
+          <option value="/website/{domain}/audience/geography">Geography</option>
+          <option value="/website/{domain}/audience/audience-interests">Audience Interests</option>
+          <option value="/website/{domain}/audience/audience-overlap">Audience Overlap</option>
+          <option value="/website/{domain}/competitors/similar-sites">Similar Sites</option>
+        </optgroup>
+        <optgroup label="Market Research">
+          <option value="/market-research/market-analysis/overview">Market Overview</option>
+          <option value="/market-research/market-analysis/players">Market Players</option>
+          <option value="/market-research/demand-analysis">Demand Analysis</option>
+          <option value="/market-research/market-builder">Custom Industry</option>
+          <option value="/markets/website-rankings">Website Rankings</option>
+        </optgroup>
+        <optgroup label="Other Tools">
+          <option value="/gen-ai-intelligence">Gen AI Intelligence</option>
+          <option value="/conversion-analysis">Conversion Analysis</option>
+          <option value="/ad-intelligence/overview">Ad Intelligence</option>
+          <option value="/segments/home">Website Segments</option>
+        </optgroup>
       </select>
+      <div style="display: flex; gap: 8px; margin-top: 12px;">
+        <button onclick="retakeQuiz()" style="padding: 8px 16px; background: #1976d2; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+          🎯 Retake Quiz
+        </button>
+        <button onclick="clearSessionAndRestart()" style="padding: 8px 16px; background: #d32f2f; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+          🗑️ Clear & Start Fresh
+        </button>
+      </div>
     </div>
 
     <!-- Context Panel -->
@@ -443,21 +827,21 @@
       </div>
       <div class="context-item">
         <span class="context-label">Current Path</span>
-        <span class="context-value" id="currentPath">/website/{domain}/referral/incoming-traffic</span>
+        <span class="context-value" id="currentPath">/activation/home</span>
       </div>
       <div class="context-item">
         <span class="context-label">Analyzed Domain</span>
-        <span class="context-value" id="analyzedDomain">example.com</span>
+        <span class="context-value" id="analyzedDomain">-</span>
       </div>
       <div class="context-item">
         <span class="context-label">Claims</span>
-        <span class="context-value" id="userClaims">website_analysis, referrals</span>
+        <span class="context-value" id="userClaims">new_user</span>
       </div>
     </div>
   </main>
 
   <!-- Chat Widget -->
-  <div class="chat-widget" id="chatWidget">
+  <div class="chat-widget minimized" id="chatWidget">
     <div class="chat-header" onclick="toggleChat()">
       <div class="chat-header-content">
         <div class="chat-avatar">🤖</div>
@@ -495,14 +879,389 @@
     const API_BASE = 'http://localhost:3001/api';
     let sessionId = null;
     let currentContext = {
-      path: '/website/{domain}/referral/incoming-traffic',
-      domain: 'example.com',
-      claims: ['website_analysis', 'referrals', 'marketing_channels', 'keyword_research']
+      path: '/activation/home',
+      domain: null,
+      claims: ['new_user']
+    };
+
+    // =========================================================================
+    // Quiz Flow Logic
+    // =========================================================================
+    
+    let quizConfig = null;
+    let quizState = {
+      currentStep: 1,
+      totalSteps: 2,
+      primaryFocus: null,
+      subFocuses: [],
+      answers: {}
+    };
+
+    // Load quiz config on init
+    async function loadQuizConfig() {
+      try {
+        const response = await fetch(`${API_BASE}/quiz/config`);
+        quizConfig = await response.json();
+      } catch (error) {
+        console.error('Failed to load quiz config:', error);
+      }
+    }
+
+    // Show the quiz modal
+    function showQuiz() {
+      document.getElementById('quizOverlay').classList.add('active');
+      renderQuizStep();
+    }
+
+    // Hide the quiz modal
+    function hideQuiz() {
+      document.getElementById('quizOverlay').classList.remove('active');
+    }
+
+    // Skip the quiz
+    function skipQuiz() {
+      hideQuiz();
+    }
+
+    // Go back in quiz
+    function quizGoBack() {
+      if (quizState.currentStep > 1) {
+        quizState.currentStep--;
+        renderQuizStep();
+      }
+    }
+
+    // Handle next button
+    async function quizNext() {
+      if (quizState.currentStep === 1) {
+        // Move to step 2 if primary focus is selected
+        if (quizState.primaryFocus) {
+          quizState.currentStep = 2;
+          renderQuizStep();
+        }
+      } else if (quizState.currentStep === 2) {
+        // Submit quiz
+        await submitQuiz();
+      }
+    }
+
+    // Render current quiz step
+    function renderQuizStep() {
+      const content = document.getElementById('quizContent');
+      const progressBar = document.getElementById('quizProgressBar');
+      const stepIndicator = document.getElementById('quizStepIndicator');
+      const backBtn = document.getElementById('quizBackBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      // Update progress
+      const progress = (quizState.currentStep / quizState.totalSteps) * 100;
+      progressBar.style.width = progress + '%';
+      stepIndicator.textContent = `${quizState.currentStep}/${quizState.totalSteps}`;
+
+      // Show/hide back button
+      backBtn.disabled = quizState.currentStep === 1;
+
+      if (quizState.currentStep === 1) {
+        renderStep1(content);
+        nextBtn.textContent = 'Next →';
+        nextBtn.disabled = !quizState.primaryFocus;
+      } else if (quizState.currentStep === 2) {
+        renderStep2(content);
+        nextBtn.textContent = 'Get Started →';
+        nextBtn.disabled = quizState.subFocuses.length === 0;
+      }
+    }
+
+    // Render Step 1: Primary Focus Selection
+    function renderStep1(container) {
+      const options = quizConfig?.primaryFocusOptions || [
+        { id: 'analyze-competitors-market', label: 'Analyze competitors and market trends', icon: '📊' },
+        { id: 'improve-seo-ppc', label: 'Improve SEO and PPC', icon: '🔍' },
+        { id: 'genai-visibility', label: 'Improve brand visibility in Gen AI tools', icon: '🤖' },
+        { id: 'app-mobile-analysis', label: 'Analyze app competitors and mobile trends', icon: '📱' },
+        { id: 'sales-leads', label: 'Find sales leads and personalize outreach', icon: '💼' },
+        { id: 'amazon-marketplace', label: "Explore Amazon's marketplace demand", icon: '🛒' }
+      ];
+
+      container.innerHTML = `
+        <h2 class="quiz-title">What would you like to focus on first?</h2>
+        <p class="quiz-subtitle">We'll personalize your journey based on your selection</p>
+        <div class="quiz-options">
+          ${options.map(opt => `
+            <div class="quiz-option ${quizState.primaryFocus === opt.id ? 'selected' : ''}" 
+                 onclick="selectPrimaryFocus('${opt.id}')">
+              <span class="quiz-option-icon">${opt.icon}</span>
+              <div class="quiz-option-content">
+                <div class="quiz-option-label">${opt.label}</div>
+                ${opt.description ? `<div class="quiz-option-desc">${opt.description}</div>` : ''}
+              </div>
+              <div class="quiz-option-checkbox"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Render Step 2: Sub-focus Selection (multi-select)
+    function renderStep2(container) {
+      const primaryConfig = quizConfig?.primaryFocusOptions?.find(opt => opt.id === quizState.primaryFocus);
+      const subQuestion = quizConfig?.subQuestions?.[primaryConfig?.subQuestionId];
+      
+      const options = subQuestion?.options || getDefaultSubOptions(quizState.primaryFocus);
+      const title = subQuestion?.title || 'What would you like to focus on?';
+      const subtitle = subQuestion?.subtitle || 'Select all that apply';
+
+      container.innerHTML = `
+        <h2 class="quiz-title">${title}</h2>
+        <p class="quiz-subtitle">${subtitle}</p>
+        <div class="quiz-options multi">
+          ${options.map(opt => `
+            <div class="quiz-option ${quizState.subFocuses.includes(opt.id) ? 'selected' : ''}" 
+                 onclick="toggleSubFocus('${opt.id}')">
+              <div class="quiz-option-content">
+                <div class="quiz-option-label">${opt.label}</div>
+              </div>
+              <div class="quiz-option-checkbox"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Get default sub-options if config fails to load
+    function getDefaultSubOptions(primaryFocus) {
+      const defaults = {
+        'analyze-competitors-market': [
+          { id: 'traffic-sources', label: "Analyze competitors' traffic sources" },
+          { id: 'market-share-shifts', label: 'Track market share shifts and new players' },
+          { id: 'benchmark-industry', label: 'Benchmark industry players' },
+          { id: 'understand-audience', label: 'Understand and expand my audience' },
+          { id: 'consumer-trends', label: 'Spot consumer and market trends' }
+        ],
+        'improve-seo-ppc': [
+          { id: 'keyword-research-gap', label: 'Run keyword research & gap analysis' },
+          { id: 'track-search-position', label: 'Track position on search' },
+          { id: 'technical-seo-audit', label: 'Audit technical SEO issues' },
+          { id: 'backlink-research', label: 'Research backlink profile' },
+          { id: 'competitor-ads', label: "Analyze competitors' ads strategies" },
+          { id: 'genai-visibility-traffic', label: 'Track GenAI visibility and traffic' }
+        ]
+      };
+      return defaults[primaryFocus] || [];
+    }
+
+    // Select primary focus (single select)
+    function selectPrimaryFocus(id) {
+      quizState.primaryFocus = id;
+      quizState.subFocuses = []; // Reset sub-focuses when primary changes
+      renderQuizStep();
+    }
+
+    // Toggle sub-focus (multi-select)
+    function toggleSubFocus(id) {
+      const index = quizState.subFocuses.indexOf(id);
+      if (index > -1) {
+        quizState.subFocuses.splice(index, 1);
+      } else {
+        quizState.subFocuses.push(id);
+      }
+      renderQuizStep();
+    }
+
+    // Submit quiz results
+    async function submitQuiz() {
+      try {
+        const response = await fetch(`${API_BASE}/quiz/submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: sessionId,
+            primaryFocus: quizState.primaryFocus,
+            subFocuses: quizState.subFocuses,
+            answers: {
+              'primary-focus': [quizState.primaryFocus],
+              'sub-focus': quizState.subFocuses
+            }
+          })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          // Mark quiz as completed
+          localStorage.setItem('quiz_completed_' + sessionId, 'true');
+          
+          // Clear the old greeting (it was shown before quiz context was available)
+          const chatMessages = document.getElementById('chatMessages');
+          chatMessages.innerHTML = '';
+          
+          // Navigate to the recommended landing page
+          if (data.recommendations && data.recommendations.landingPage) {
+            const landingPage = data.recommendations.landingPage;
+            const pageSelector = document.getElementById('pageSelector');
+            
+            console.log('[Quiz] Landing page from server:', landingPage);
+            
+            // First, try the pageIdToPath mapping
+            const targetPath = pageIdToPath[landingPage];
+            console.log('[Quiz] Mapped path:', targetPath);
+            
+            let found = false;
+            for (let option of pageSelector.options) {
+              if (targetPath && option.value === targetPath) {
+                console.log('[Quiz] Found exact match:', option.value);
+                pageSelector.value = option.value;
+                found = true;
+                break;
+              } else if (option.value.includes(landingPage)) {
+                console.log('[Quiz] Found partial match:', option.value);
+                pageSelector.value = option.value;
+                found = true;
+                break;
+              }
+            }
+            
+            if (!found) {
+              console.warn('[Quiz] No matching page found for:', landingPage);
+            }
+          }
+          
+          // Close quiz and trigger page change to get fresh personalized greeting
+          hideQuiz();
+          handlePageChange();
+        } else {
+          hideQuiz();
+        }
+      } catch (error) {
+        console.error('Failed to submit quiz:', error);
+        hideQuiz();
+      }
+    }
+
+    // Show completion screen with recommendations
+    function showQuizComplete(recommendations) {
+      const content = document.getElementById('quizContent');
+      const footer = document.querySelector('.quiz-footer');
+      
+      // Hide footer during completion screen
+      footer.style.display = 'none';
+
+      content.innerHTML = `
+        <div class="quiz-complete">
+          <div class="quiz-complete-icon">🎉</div>
+          <h2 class="quiz-complete-title">You're all set!</h2>
+          <p class="quiz-complete-message">${recommendations.welcomeMessage}</p>
+          
+          <div class="quiz-recommendations">
+            <h4>📍 Recommended for you:</h4>
+            ${recommendations.suggestedPages.slice(0, 3).map(page => `
+              <div class="quiz-recommendation-item">
+                <span>→</span>
+                <span>${formatPageName(page)}</span>
+              </div>
+            `).join('')}
+          </div>
+          
+          <button class="quiz-next-btn" onclick="goToLandingPage('${recommendations.landingPage}')" style="width: 100%;">
+            Start Exploring →
+          </button>
+        </div>
+      `;
+    }
+
+    // Format page ID to display name
+    function formatPageName(pageId) {
+      return pageId
+        .split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+
+    // Navigate to recommended landing page
+    function goToLandingPage(pageId) {
+      hideQuiz();
+      
+      // Find and select the page in the selector
+      const pageSelector = document.getElementById('pageSelector');
+      for (let option of pageSelector.options) {
+        if (option.value.includes(pageId)) {
+          pageSelector.value = option.value;
+          handlePageChange();
+          break;
+        }
+      }
+      
+      // Show footer again for next time
+      document.querySelector('.quiz-footer').style.display = 'flex';
+    }
+
+    // Reset quiz state for next use
+    function resetQuiz() {
+      quizState = {
+        currentStep: 1,
+        totalSteps: 2,
+        primaryFocus: null,
+        subFocuses: [],
+        answers: {}
+      };
+    }
+
+    // Retake the quiz (for testing)
+    function retakeQuiz() {
+      resetQuiz();
+      document.querySelector('.quiz-footer').style.display = 'flex';
+      showQuiz();
+    }
+
+    // Clear all session data and start completely fresh (for testing)
+    function clearSessionAndRestart() {
+      // Clear all localStorage items related to this app
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && (key.includes('quiz_completed') || key.includes('session'))) {
+          keysToRemove.push(key);
+        }
+      }
+      keysToRemove.forEach(key => localStorage.removeItem(key));
+      
+      // Clear session variable
+      sessionId = null;
+      
+      // Reload the page to start completely fresh
+      window.location.reload();
+    }
+    
+    const pageUrlMap = {
+      '/activation/home': 'https://pro.similarweb.com/#/activation/home',
+      '/website/{domain}/overview/website-performance': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/overview/website-performance/*/999/3m?webSource=Total',
+      '/website/{domain}/marketing-channels': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/traffic-engagement/marketing-channels/*',
+      '/website/{domain}/referral/incoming-traffic': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/traffic-engagement/incoming-traffic/*',
+      '/website/{domain}/referral/outgoing-traffic': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/traffic-engagement/outgoing-traffic/*',
+      '/website/{domain}/search': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/traffic-engagement/search-overview/*',
+      '/website/{domain}/audience': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/audience/demographics/*',
+      '/website/{domain}/audience-interests': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/audience/interests/*',
+      '/website/{domain}/similar-sites': 'https://pro.similarweb.com/#/digitalsuite/websiteanalysis/overview/similar-sites/*',
+      '/keyword/keyword-generator': 'https://pro.similarweb.com/#/digitalsuite/keywordanalysis/home',
+      '/market/overview': 'https://pro.similarweb.com/#/digitalsuite/industryanalysis/overview/*',
+      '/gen-ai/intelligence': 'https://pro.similarweb.com/#/digitalsuite/genaiintelligence/*'
     };
 
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', async () => {
+      // Load quiz config first
+      await loadQuizConfig();
+      
+      // Start session
       await startSession();
+      
+      // Check if user has completed quiz before
+      const hasCompletedQuiz = localStorage.getItem('quiz_completed_' + sessionId);
+      
+      // Show quiz for new users
+      if (!hasCompletedQuiz) {
+        setTimeout(() => showQuiz(), 500); // Small delay for smoother UX
+      }
     });
 
     async function startSession() {
@@ -524,10 +1283,8 @@
         sessionId = data.sessionId;
         document.getElementById('sessionId').textContent = sessionId.substring(0, 8) + '...';
 
-        // Display greeting
-        if (data.greeting) {
-          addMessage('assistant', data.greeting);
-        }
+        // Don't display greeting here - chat starts minimized
+        // Greeting will be shown when user opens the chat
       } catch (error) {
         console.error('Failed to start session:', error);
         addErrorMessage('Failed to connect to the agent. Make sure the server is running on localhost:3001');
@@ -535,7 +1292,7 @@
     }
 
     async function sendMessage(event) {
-      event.preventDefault();
+      if (event && event.preventDefault) event.preventDefault();
       
       const input = document.getElementById('chatInput');
       const message = input.value.trim();
@@ -588,31 +1345,44 @@
       } else {
         let content = `<div class="message-bubble">${formatMessage(data.message)}</div>`;
 
-        // Add suggestions
+        // Add suggestions (max 4 total, max 2 shown as cards)
         if (data.suggestions && data.suggestions.length > 0) {
           content += '<div class="suggestions">';
-          data.suggestions.forEach(suggestion => {
+          data.suggestions.slice(0, 2).forEach(suggestion => {
             const isPage = suggestion.type === 'page';
             content += `
               <button class="suggestion-btn ${isPage ? 'page-link' : ''}" 
                       onclick="handleSuggestion('${escapeHtml(suggestion.title)}', '${suggestion.pageId || ''}')">
                 ${isPage ? '📄 ' : '⚡ '}${escapeHtml(suggestion.title)}
+                ${suggestion.description ? `<span class="suggestion-desc">${escapeHtml(suggestion.description.substring(0, 50))}...</span>` : ''}
               </button>
             `;
           });
           content += '</div>';
         }
 
-        // Add quick actions
+        // Add quick actions (navigate only)
         if (data.quickActions && data.quickActions.length > 0) {
+          const navActions = data.quickActions.filter(a => a.category === 'navigate').slice(0, 3);
+          
           content += '<div class="quick-actions">';
-          data.quickActions.forEach(action => {
-            content += `
-              <button class="quick-action-btn" onclick="handleQuickAction('${escapeHtml(action.label)}', '${action.target || ''}')">
-                ${escapeHtml(action.label)}
-              </button>
-            `;
-          });
+          
+          // Navigate actions only
+          if (navActions.length > 0) {
+            content += '<div class="quick-actions-label">🚀 Explore next</div>';
+            content += '<div class="quick-actions-row">';
+            navActions.forEach(action => {
+              const target = action.target || '';
+              const label = (action.label || '').replace('Go to: ', '');
+              content += `
+                <button class="quick-action-btn navigate" data-type="${action.type}" data-target="${target}">
+                  ${escapeHtml(label)}
+                </button>
+              `;
+            });
+            content += '</div>';
+          }
+          
           content += '</div>';
         }
 
@@ -630,6 +1400,15 @@
         }
 
         messageDiv.innerHTML = content;
+        
+        // Attach click handlers to quick action buttons
+        messageDiv.querySelectorAll('.quick-action-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const actionType = this.dataset.type;
+            const target = this.dataset.target;
+            handleQuickAction(actionType, target);
+          });
+        });
       }
 
       messagesContainer.appendChild(messageDiv);
@@ -673,16 +1452,69 @@
       }
     }
 
-    function handleQuickAction(label, target) {
-      if (target) {
-        // Simulate navigation
+    // Map page IDs to selector paths (comprehensive list)
+    const pageIdToPath = {
+      // Website Analysis pages
+      'website-performance': '/website/{domain}/overview/website-performance',
+      'marketing-channels': '/website/{domain}/marketing-channels',
+      'incoming-traffic': '/website/{domain}/referral/incoming-traffic',
+      'outgoing-traffic': '/website/{domain}/referral/outgoing-traffic',
+      'search-overview': '/website/{domain}/search/overview',
+      'demographics': '/website/{domain}/audience/demographics',
+      'geography': '/website/{domain}/audience/geography',
+      'audience-interests': '/website/{domain}/audience/audience-interests',
+      'audience-overlap': '/website/{domain}/audience/audience-overlap',
+      'similar-sites': '/website/{domain}/competitors/similar-sites',
+      'website-content': '/website/{domain}/website-content',
+      'website-technologies': '/website/{domain}/technologies',
+      'social-overview': '/website/{domain}/social/overview',
+      // Keyword & SEO pages
+      'keyword-generator': '/keyword-research/keyword-generator',
+      'backlinks-overview': '/backlinks/overview',
+      'rank-tracker': '/rank-tracker/home',
+      // Market Research pages
+      'market-overview': '/market-research/market-analysis/overview',
+      'market-players': '/market-research/market-analysis/players',
+      'demand-analysis': '/market-research/demand-analysis',
+      'custom-industry': '/market-research/market-builder',
+      // Other pages
+      'gen-ai-intelligence': '/gen-ai-intelligence',
+      'conversion-analysis': '/conversion-analysis',
+      'ad-intelligence': '/ad-intelligence/overview',
+      'website-segments': '/segments/home',
+      'website-rankings': '/markets/website-rankings',
+      'activation-home': '/activation/home'
+    };
+
+    function handleQuickAction(actionType, target) {
+      console.log('handleQuickAction called:', actionType, target);
+      if (!target) {
+        console.log('No target provided');
+        return;
+      }
+      
+      if (actionType === 'query') {
+        // For learn actions - send the query to chat
+        document.getElementById('chatInput').value = target;
+        document.querySelector('.chat-input-form').dispatchEvent(new Event('submit'));
+      } else if (actionType === 'navigate') {
+        // For navigate actions - simulate page navigation
         const pageSelector = document.getElementById('pageSelector');
+        const targetPath = pageIdToPath[target] || target;
+        console.log('Navigate to:', target, '-> path:', targetPath);
+        
+        let found = false;
         for (let option of pageSelector.options) {
-          if (option.value.includes(target)) {
+          if (option.value === targetPath || option.value.includes(target)) {
+            console.log('Found matching option:', option.value);
             pageSelector.value = option.value;
             handlePageChange();
+            found = true;
             break;
           }
+        }
+        if (!found) {
+          console.log('No matching option found for:', target);
         }
       }
     }
@@ -696,17 +1528,37 @@
       const selector = document.getElementById('pageSelector');
       currentContext.path = selector.value;
       document.getElementById('currentPath').textContent = selector.value;
+      
+      // Update simulated URL
+      const simulatedUrl = pageUrlMap[selector.value] || 'https://pro.similarweb.com/';
+      document.getElementById('simulatedUrl').textContent = simulatedUrl;
 
-      // Update claims based on page
-      if (selector.value.includes('keyword')) {
+      // Update claims and domain based on page
+      if (selector.value === '/activation/home') {
+        currentContext.claims = ['new_user'];
+        currentContext.domain = null;
+        document.getElementById('userClaims').textContent = 'new_user';
+        document.getElementById('analyzedDomain').textContent = '-';
+      } else if (selector.value.includes('keyword')) {
         currentContext.claims = ['keyword_research'];
+        currentContext.domain = null;
         document.getElementById('userClaims').textContent = 'keyword_research';
-      } else if (selector.value.includes('marketing-channels')) {
-        currentContext.claims = ['website_analysis', 'marketing_channels'];
-        document.getElementById('userClaims').textContent = 'website_analysis, marketing_channels';
+        document.getElementById('analyzedDomain').textContent = '-';
+      } else if (selector.value.includes('market')) {
+        currentContext.claims = ['market_analysis'];
+        currentContext.domain = null;
+        document.getElementById('userClaims').textContent = 'market_analysis';
+        document.getElementById('analyzedDomain').textContent = '-';
+      } else if (selector.value.includes('gen-ai')) {
+        currentContext.claims = ['gen_ai_intelligence'];
+        currentContext.domain = null;
+        document.getElementById('userClaims').textContent = 'gen_ai_intelligence';
+        document.getElementById('analyzedDomain').textContent = '-';
       } else {
-        currentContext.claims = ['website_analysis', 'referrals'];
-        document.getElementById('userClaims').textContent = 'website_analysis, referrals';
+        currentContext.claims = ['website_analysis', 'marketing_channels', 'referrals', 'search_analysis'];
+        currentContext.domain = 'example.com';
+        document.getElementById('userClaims').textContent = 'website_analysis, marketing_channels, referrals';
+        document.getElementById('analyzedDomain').textContent = 'example.com';
       }
 
       // Notify agent of page change
@@ -719,7 +1571,8 @@
               sessionId,
               context: {
                 path: currentContext.path,
-                claims: currentContext.claims
+                claims: currentContext.claims,
+                domain: currentContext.domain
               },
               source: 'navigation'
             })
@@ -735,9 +1588,35 @@
       }
     }
 
-    function toggleChat() {
+    async function toggleChat() {
       const widget = document.getElementById('chatWidget');
+      const wasMinimized = widget.classList.contains('minimized');
       widget.classList.toggle('minimized');
+      
+      // When opening chat for first time, show personalized greeting
+      if (wasMinimized) {
+        const chatMessages = document.getElementById('chatMessages');
+        if (chatMessages.children.length === 0 && sessionId) {
+          // Fetch fresh greeting with quiz context
+          try {
+            const response = await fetch('/api/session/page-change', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                sessionId,
+                context: currentContext,
+                source: 'chat_open'
+              })
+            });
+            const data = await response.json();
+            if (data.hasMessage && data.response) {
+              addMessage('assistant', data.response);
+            }
+          } catch (error) {
+            console.error('Failed to get greeting:', error);
+          }
+        }
+      }
     }
 
     function formatMessage(text) {

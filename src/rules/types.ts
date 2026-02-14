@@ -30,6 +30,12 @@ export interface Rule {
   /** Response template */
   response: RuleResponse;
   
+  /** 
+   * Guidance for the LLM - describes the goal/strategy for this rule
+   * The LLM will use this to generate a contextual response
+   */
+  guidance?: RuleGuidance;
+  
   /** Priority (higher = checked first) */
   priority: number;
   
@@ -38,6 +44,26 @@ export interface Rule {
   
   /** Tags for categorization */
   tags?: string[];
+}
+
+/**
+ * Guidance tells the LLM what strategy/goal to pursue
+ */
+export interface RuleGuidance {
+  /** The user's likely goal/intent */
+  userGoal: string;
+  
+  /** What we want to achieve with this user */
+  agentGoal: string;
+  
+  /** Key points to communicate */
+  keyPoints?: string[];
+  
+  /** Tone to use (helpful, educational, enthusiastic, etc.) */
+  tone?: 'helpful' | 'educational' | 'enthusiastic' | 'professional';
+  
+  /** Whether to be proactive with suggestions */
+  proactiveSuggestions?: boolean;
 }
 
 export interface RuleContext {

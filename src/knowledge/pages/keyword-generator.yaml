@@ -1,239 +1,178 @@
 # Keyword Generator Page Definition
-# Category: Keyword Research
-
 id: keyword-generator
 name: Keyword Generator
-path: /keyword/keyword-generator
+path: /keyword-research/keyword-generator
 category: keyword-research
-featureLocation: "Search Intelligence > Keyword Research > Keyword Generator"
+featureLocation: Search Intelligence > Keyword Research > Keyword Generator
 pageType: tool
 
-description: >
-  Generate thousands of keyword suggestions from a seed word or phrase.
-  Source keywords from Google, Amazon, and YouTube to power SEO, PPC, 
-  and content marketing strategies.
-
-inputs:
-  - name: "Seed Keyword"
-    type: keyword
-    description: "Enter a word or phrase to generate keyword ideas"
-    required: true
-    acceptsList: true
+description: |
+  Discover new and relevant keyword ideas to help outrank your competition and earn high-quality traffic.
+  Enter a seed word or phrase and get thousands of keyword suggestions sourced from Google, Amazon, and YouTube.
 
 valueProposition:
-  - "Generate thousands of keyword suggestions at scale"
-  - "Find keywords to maximize traffic and engagement"
-  - "Source from Google, Amazon, and YouTube"
-  - "Discover phrase-match, trending, question, and related keywords"
-  - "Find YouTube keywords/topics for video content"
-  - "Source trending topics for content creation"
-  - "Find titles for articles and blog posts"
-  - "Discover best keywords for paid search campaigns"
-  - "Evaluate keyword difficulty and competition"
+  - Generate new and relevant keywords at scale
+  - Source keywords from Google, Amazon, and YouTube
+  - Discover phrase-match, trending, question, and related keywords
+  - Evaluate keywords using traffic and engagement insights
+  - Find keywords to maximize traffic and engagement
+  - Discover best keywords for paid search campaigns
 
 useCases:
-  - "What keywords should I target for SEO?"
-  - "What questions are people asking about this topic?"
-  - "What keywords are trending right now?"
-  - "What should I write my next blog post about?"
-  - "What keywords should I bid on for PPC?"
-  - "What topics should I create YouTube videos about?"
-  - "What related keywords am I missing?"
-  - "How hard is it to rank for this keyword?"
-  - "What keywords have low competition but high volume?"
-  - "What long-tail keywords should I target?"
-
-dataSources:
-  - id: google
-    name: "Google"
-    keywordTypes:
-      - phrase-match
-      - related
-      - trending
-      - questions
-    metrics:
-      - volume
-      - yearly_trend
-      - zero_click
-      - difficulty
-      - intent
-      - cpc
-      - organic_vs_paid
-      - leader
-  - id: youtube
-    name: "YouTube"
-    keywordTypes:
-      - phrase-match
-      - related
-    metrics:
-      - volume
-      - volume_trend
-      - clicks
-      - top_country
-    note: "For video content keyword research"
-  - id: amazon
-    name: "Amazon"
-    keywordTypes:
-      - phrase-match
-      - related
-    note: "For e-commerce keyword research"
+  - Content marketing keyword research
+  - SEO keyword strategy
+  - PPC campaign planning
+  - Find YouTube keywords and topics
+  - Source trending topics for content
+  - Discover blog post and article titles
 
 sections:
   - id: phrase-match
-    name: "Phrase Match Keywords"
-    description: "Search terms containing broad or exact match of seed keyword"
-    insight: "Example: Seed 'car insurance' returns 'car insurance near me', 'military car insurance'"
-    
-  - id: related
-    name: "Related Keywords"
-    description: "Semantically similar terms matching user intent, not just exact match"
-    insight: "Example: Seed 'car insurance' returns 'quick online car quote', 'vehicle insurance quotes'"
-    
-  - id: trending
-    name: "Trending Keywords"
-    description: "Keywords with significant traffic increase since previous month"
-    insight: "Great for long-tail keyword discovery and timely content"
-    
-  - id: questions
-    name: "Question Queries"
-    description: "Keyword suggestions in question form"
-    insight: "Points to clearer understanding of customer intent. Great for FAQ content."
+    title: Phrase Match Keywords
+    description: Search terms containing broad or exact match of seed keyword
+    example: 'car insurance -> car insurance near me, military car insurance'
 
-metrics:
-  - name: "Volume"
-    description: "Average monthly searches (last 12 months)"
-    source: google
-    format: number
-  - name: "Yearly Trend"
-    description: "Search volume trend over last 12 months"
-    source: google
-  - name: "Zero-click Queries"
-    description: "Percentage of searches ending without site visit (answer found on SERP)"
-    source: google
-    format: percentage
-  - name: "Keyword Difficulty"
-    description: "Score (0-100) representing how hard to rank - higher means harder"
-    source: google
-    format: score
-  - name: "Search Intent"
-    description: "Estimation of what searchers are trying to achieve"
-    source: google
-  - name: "CPC"
-    description: "Average price advertisers paid per click (last 12 months)"
-    source: google
-    format: currency
-  - name: "Organic vs Paid"
-    description: "Distribution of organic vs paid traffic for this keyword"
-    source: google
-    format: percentage
-  - name: "Leader"
-    description: "Domain receiving most search traffic from this keyword"
-    source: google
-  - name: "Relevance Score"
-    description: "How closely keyword relates to seed (Related tab only)"
-    source: all
-    format: score
-  - name: "Clicks"
-    description: "Average monthly clicks on YouTube for keyword"
-    source: youtube
-    format: number
-  - name: "Top Country"
-    description: "Country with highest search volume for keyword"
-    source: youtube
+  - id: related-keywords
+    title: Related Keywords
+    description: Semantically similar terms matching user intent
+    example: 'car insurance -> quick online car quote, vehicle insurance quotes'
+
+  - id: trending-keywords
+    title: Trending Keywords
+    description: Keywords with significant traffic increase since previous month
+    note: Great for finding relevant long-tail keywords
+
+  - id: question-queries
+    title: Question Queries
+    description: Keyword suggestions in question format
+    example: 'NBA -> what does NBA mean, when are the NBA playoffs'
+
+googleMetrics:
+  - id: volume
+    name: Volume
+    description: Average monthly searches in Google (last 12 months)
+    dataType: number
+
+  - id: yearly-trend
+    name: Yearly Trend
+    description: Search volume over the last 12 months
+    dataType: trend
+
+  - id: zero-click
+    name: Zero-Click Queries
+    description: Percentage of searches ending without site visit
+    dataType: percentage
+
+  - id: keyword-difficulty
+    name: Keyword Difficulty
+    description: Score representing how difficult to rank (higher = harder)
+    dataType: score
+
+  - id: search-intent
+    name: Keyword Search Intent
+    description: Estimation of what searchers are trying to achieve
+    dataType: category
+
+  - id: cpc
+    name: CPC
+    description: Average price for a click in Google paid search (last 12 months)
+    dataType: currency
+
+  - id: organic-vs-paid
+    name: Organic vs Paid
+    description: Distribution of organic versus paid traffic
+    dataType: percentage
+
+  - id: leader
+    name: Leader
+    description: Domain receiving most search traffic from keyword
+    dataType: domain
+
+  - id: relevance-score
+    name: Relevance Score
+    description: How closely keyword relates to seed keyword (Related Keywords only)
+    dataType: score
+
+youtubeMetrics:
+  - id: volume-trend
+    name: Volume Trend
+    description: Desktop searches on YouTube over last 12 months
+    dataType: trend
+
+  - id: clicks
+    name: Clicks
+    description: Average monthly clicks on YouTube for keyword
+    dataType: number
+
+  - id: top-country
+    name: Top Country
+    description: Country with highest total search volume
+    dataType: country
 
 filters:
-  - name: "Data Source"
-    type: source
+  - id: source
+    label: Data Source
+    type: select
     options:
-      - google
-      - youtube
-      - amazon
-    default: google
-  - name: "Keyword Type"
-    type: tab
+      - Google
+      - YouTube
+      - Amazon
+
+  - id: volume
+    label: Volume
+    type: range
+    description: Filter by any volume
+
+  - id: cpc
+    label: CPC
+    type: range
+    description: Filter by any CPC
+
+  - id: keywordType
+    label: Keyword Type
+    type: select
     options:
-      - phrase-match
-      - related
-      - trending
-      - questions
-    note: "Trending and Questions only available for Google"
-  - name: "Volume"
-    type: range
-    description: "Filter by search volume range"
-  - name: "CPC"
-    type: range
-    description: "Filter by cost-per-click range"
-  - name: "Country"
-    type: country
+      - Phrase Match
+      - Related
+      - Trending
+      - Questions
 
 actions:
-  - "Enter seed keyword or keyword list"
-  - "Switch between Google, YouTube, Amazon results"
-  - "Toggle keyword type tabs"
-  - "Filter by volume or CPC range"
-  - "Click on Leader domain to analyze their strategy"
-  - "Export keyword list for campaigns"
-  - "Sort by any metric to find best opportunities"
+  - Enter seed keyword
+  - Switch between Google/YouTube/Amazon results
+  - Filter by keyword type
+  - Export keyword list
 
 tips:
-  - "Use Question Queries to understand customer intent - great for FAQ content"
-  - "Trending Keywords show what's most popular right now - timely content opportunities"
-  - "Related Keywords help find semantically similar terms you're missing"
-  - "Check Zero-click to avoid keywords where users don't click through"
-  - "Low difficulty + high volume = best SEO opportunities"
-  - "High CPC indicates commercial intent - good for PPC campaigns"
-
-glossary:
-  - term: "Phrase Match"
-    definition: "Keywords containing broad or exact match of your seed keyword"
-  - term: "Related Keywords"
-    definition: "Semantically similar terms matching user intent, ranking alongside seed on top pages"
-  - term: "Zero-click"
-    definition: "Searches where user finds answer on SERP without clicking any result"
-  - term: "Keyword Difficulty"
-    definition: "Score (0-100) indicating how hard to rank organically for this keyword"
-  - term: "Search Intent"
-    definition: "The goal users have when searching - informational, navigational, transactional, or commercial"
-  - term: "Long-tail Keywords"
-    definition: "Longer, more specific phrases with lower volume but higher conversion potential"
+  - Question Queries reveal clearer understanding of customer intent
+  - Trending Keywords give insight into what's most popular right now
+  - Use Related Keywords to find semantically similar terms you might miss
+  - Combine with competitive analysis to find keyword gaps
 
 faqs:
-  - question: "How is this different from Google Keyword Planner?"
-    answer: "Similarweb mines actual searches from behavioral data, includes domain leaders, and shows paid vs organic breakdown. It's complementary to Keyword Planner."
-  - question: "Where do the keywords come from?"
-    answer: "Anonymous behavioral data from our contributory network on Google, YouTube, and Amazon searches."
-  - question: "Why can't I see Trending or Questions for YouTube?"
-    answer: "These keyword types are only available for Google data. YouTube provides Phrase Match and Related only."
+  - question: How is Keyword Generator different from Google Keyword Planner?
+    answer: Similarweb mines actual searches from behavioral data, provides comprehensive coverage including leading domains, and calculates search volume with hybrid methodology.
+  - question: Where do the keywords come from?
+    answer: Keywords are sourced from anonymous behavioral data collected through our contributory network on Google, YouTube, and Amazon searches.
 
 relatedPages:
-  - id: keyword-gap
-    reason: "Find keywords competitors rank for but you don't"
-  - id: keyword-overview
-    reason: "Deep dive into specific keyword performance"
-  - id: organic-competitors
-    reason: "See who you're competing with for keywords"
-  - id: serp-analysis
-    reason: "Analyze search results for specific keywords"
-  - id: content-gap
-    reason: "Find content opportunities based on keyword gaps"
+  - id: search-overview
+    relationship: complementary
+    description: Analyze search performance
+  - id: website-keywords
+    relationship: workflow
+    description: See keywords driving traffic to specific sites
 
 requiredClaims:
-  - keyword-research
+  - keyword_research
 
 keywords:
   - keyword generator
-  - keyword ideas
+  - keyword research
   - seed keyword
   - phrase match
   - related keywords
   - trending keywords
-  - question keywords
-  - seo keywords
-  - ppc keywords
-  - content keywords
-  - youtube keywords
-  - keyword research
-  - keyword discovery
-  - long tail keywords
-  - keyword difficulty
-  - search volume
+  - question queries
+  - SEO keywords
+  - PPC keywords

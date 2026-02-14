@@ -23,6 +23,32 @@ export interface LLMRequest {
   
   /** System instructions */
   systemPrompt?: string;
+  
+  /** Rule-based guidance for the LLM */
+  ruleGuidance?: RuleGuidanceContext;
+}
+
+export interface RuleGuidanceContext {
+  /** The matched rule ID */
+  ruleId: string;
+  
+  /** User's likely goal/intent */
+  userGoal: string;
+  
+  /** What we want to achieve */
+  agentGoal: string;
+  
+  /** Key points to communicate */
+  keyPoints: string[];
+  
+  /** Suggested pages from rule */
+  suggestedPages: string[];
+  
+  /** Tone to use */
+  tone: string;
+  
+  /** Fallback message if LLM fails */
+  fallbackMessage: string;
 }
 
 export interface PageContext {
